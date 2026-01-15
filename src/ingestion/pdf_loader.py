@@ -85,7 +85,7 @@ def main():
 
     # -------- Verification --------
     lengths = [c["word_count"] for c in all_chunks]
-    print("\n📊 Chunk Statistics")
+    print("\n Chunk Statistics")
     print("Min words:", min(lengths))
     print("Max words:", max(lengths))
     print("Avg words:", sum(lengths) // len(lengths))
@@ -93,4 +93,5 @@ def main():
 # -------- Entry --------
 if __name__ == "__main__":
     main()
+
 
