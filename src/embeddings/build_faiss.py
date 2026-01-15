@@ -60,4 +60,5 @@ faiss.write_index(index, str(INDEX_PATH))
 with open(META_PATH, "wb") as f:
     pickle.dump(chunks, f)
 
-print("✅ FAISS index and metadata saved successfully")
+print("FAISS index and metadata saved successfully")
+
