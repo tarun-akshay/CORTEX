@@ -80,8 +80,8 @@ def main():
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(all_chunks, f, indent=2, ensure_ascii=False)
 
-    print(f"\n✅ Saved {len(all_chunks)} high-quality chunks")
-    print(f"📁 Output: {OUTPUT_PATH}")
+    print(f"\n Saved {len(all_chunks)} high-quality chunks")
+    print(f" Output: {OUTPUT_PATH}")
 
     # -------- Verification --------
     lengths = [c["word_count"] for c in all_chunks]
@@ -93,3 +93,4 @@ def main():
 # -------- Entry --------
 if __name__ == "__main__":
     main()
+
