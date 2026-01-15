@@ -1,0 +1,66 @@
+#  Automotive Predictive Maintenance & Diagnostics (GenAI + RAG)
+
+## Project Overview
+
+This project implements an automotive-grade predictive maintenance and diagnostics system using Retrieval-Augmented Generation (RAG) and a Large Language Model (LLM). The system analyzes raw time-series vehicle sensor data provided in JSON format, retrieves expert automotive knowledge, and generates explainable, trend-based diagnostics across key vehicle subsystems.
+
+The solution produces structured diagnostic outputs and real-time spoken feedback, making it suitable for automotive AI research, fleet health monitoring, and predictive maintenance applications.
+
+---
+
+## Key Features
+
+- LLM-driven predictive maintenance without hardcoded rules or thresholds  
+- Trend-based analysis of raw JSON time-series sensor data  
+- Knowledge-grounded reasoning using FAISS vector database  
+- Subsystem-level diagnostics for Engine, Brake, and Steering (EPS) systems  
+- OEM-style diagnostic language with procedural recovery actions  
+- Production-safe LLM output validation and sanitization  
+- Offline Text-to-Speech (TTS) for real-time spoken diagnostics  
+- Modular and extensible architecture
+
+---
+
+## System Architecture
+
+Raw Sensor JSON → FAISS Knowledge Retrieval → RAG Prompt Construction → LLM Inference → Robust JSON Extraction → Structured Diagnostic Output → Text-to-Speech Feedback
+
+---
+
+## Project Structure
+
+src/  
+├── embeddings/   Knowledge embedding and FAISS index creation  
+├── ingestion/   Document ingestion and chunking  
+├── rag/     Vector search and retrieval logic  
+├── llm/     LLM inference and prompt engineering  
+├── utils/    Utilities (Text-to-Speech, formatting)  
+├── pipeline.py  End-to-end RAG diagnostic pipeline  
+└── main.py   Entry point to run the system  
+
+---
+
+## Input Data Format
+
+The system accepts raw vehicle sensor data in JSON format representing time-series telemetry. Example:
+
+```json
+[
+  {
+    "timestamp": "2026-01-09T10:15:30Z",
+    "engine_oil_pressure": 320,
+    "coolant_temperature": 88,
+    "knock_sensor": 0.21,
+    "brake_fluid_level": 92,
+    "brake_pressure": 4.8,
+    "steering_torque": 3.2,
+    "eps_motor_current": 18.5
+  }
+]
+
+## Required Packages
+
+Install the required dependencies using:
+
+```bash
+pip install torch transformers faiss-cpu sentence-transformers pyttsx3 numpy pypdf
